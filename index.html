@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Çiçek Gönder 💐 — Sevdiklerine Büyüyen Dijital Buket Gönder</title>
+  <meta name="description" content="Sevdiklerine mesajınla birlikte gözlerinin önünde dal dal büyüyen rengarenk bir dijital çiçek buketi gönder.">
+  <meta name="theme-color" content="#e0446a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://send-flowers.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Çiçek Gönder">
+  <meta property="og:url" content="https://send-flowers.netlify.app/">
+  <meta property="og:title" content="Bir Çiçek Gönder 💐">
+  <meta property="og:description" content="Sevdiklerine mesajınla birlikte gözlerinin önünde dal dal büyüyen rengarenk bir dijital buket hediye et.">
+  <meta property="og:image" content="https://send-flowers.netlify.app/og-home.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rengarenk dijital çiçek buketi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bir Çiçek Gönder 💐">
+  <meta name="twitter:description" content="Sevdiklerine mesajınla birlikte gözlerinin önünde büyüyen dijital bir buket hediye et.">
+  <meta name="twitter:image" content="https://send-flowers.netlify.app/og-home.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-create">
+  <header class="hero">
+    <h1>Bir çiçek gönder <span aria-hidden="true">💐</span></h1>
+    <p>Bilgilerini gir, buketini seç, linki paylaş. Sevdiğin kişi linki açtığında buket gözlerinin önünde dal dal büyüyecek.</p>
+  </header>
+
+  <main class="container">
+    <form id="form" novalidate>
+      <section class="card">
+        <h2><span class="num">1</span> Bilgilerin</h2>
+        <div class="fields">
+          <label class="field">
+            <span>Adın <em>*</em></span>
+            <input id="from" maxlength="40" placeholder="Örn. Deniz" autocomplete="given-name" required>
+          </label>
+          <label class="field">
+            <span>Çiçeği göndereceğin kişinin adı <small>(isteğe bağlı)</small></span>
+            <input id="to" maxlength="40" placeholder="Örn. Selin">
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span> Mesajın</h2>
+        <div class="font-picker">
+          <span class="fullness-label">Yazı tipi seç:</span>
+          <div id="fonts" class="font-grid" role="radiogroup" aria-label="Yazı tipi seçimi"></div>
+        </div>
+        <div id="messages" class="messages" role="radiogroup" aria-label="Mesaj seçimi"></div>
+        <textarea id="custom" class="custom hidden" maxlength="400" rows="4" placeholder="Mesajını buraya yaz..."></textarea>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span> Buketini seç</h2>
+        <div class="fullness-bar">
+          <span class="fullness-label">Buket dolgunluğu:</span>
+          <div id="fullness" class="fullness-options" role="radiogroup" aria-label="Buket dolgunluğu">
+            <label class="chip"><input type="radio" name="fullness" value="0.75"><span>Zarif</span></label>
+            <label class="chip"><input type="radio" name="fullness" value="1" checked><span>Normal</span></label>
+            <label class="chip"><input type="radio" name="fullness" value="1.45"><span>Dolgun</span></label>
+            <label class="chip"><input type="radio" name="fullness" value="1.95"><span>Çok Dolgun</span></label>
+          </div>
+        </div>
+        <div id="bouquets" class="bouquets" role="radiogroup" aria-label="Buket seçimi"></div>
+        <button type="button" id="reshuffle" class="btn ghost small">🔄 Farklı bir düzen dene</button>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">4</span> Arka plan müziği <small class="opt-note">(isteğe bağlı)</small></h2>
+        <div id="music" class="fullness-options" role="radiogroup" aria-label="Arka plan müziği"></div>
+      </section>
+
+      <p id="error" class="error" role="alert"></p>
+      <button type="submit" class="btn primary big">Linkimi oluştur ✨</button>
+    </form>
+
+    <section id="result" class="card result hidden">
+      <h2>Linkin hazır! 🎉</h2>
+      <p>Bu linki çiçek göndermek istediğin kişiyle paylaş.</p>
+      <div class="link-row">
+        <input id="link" readonly aria-label="Oluşturulan link">
+        <button type="button" id="copy" class="btn primary">Kopyala</button>
+      </div>
+      <div class="share-row">
+        <a id="preview" class="btn ghost" target="_blank" rel="noopener">👀 Önizle</a>
+        <a id="whatsapp" class="btn whatsapp" target="_blank" rel="noopener">WhatsApp ile gönder</a>
+        <button type="button" id="share" class="btn ghost hidden">📤 Paylaş</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Sevgiyle yapıldı 🌷</footer>
+
+  <script src="js/bouquet.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sana Bir Çiçek Var 💐</title>
+  <meta name="description" content="Biri seni düşündü, hemen açıp bak!">
+  <meta name="theme-color" content="#e0446a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Çiçek Gönder">
+  <meta property="og:url" content="https://send-flowers.netlify.app/gift.html">
+  <meta property="og:title" content="Sana Bir Çiçek Var 💐">
+  <meta property="og:description" content="Biri seni düşündü, hemen açıp bak!">
+  <meta property="og:image" content="https://send-flowers.netlify.app/og-gift.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sana özel hazırlanmış çiçek buketi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sana Bir Çiçek Var 💐">
+  <meta name="twitter:description" content="Biri seni düşündü, hemen açıp bak!">
+  <meta name="twitter:image" content="https://send-flowers.netlify.app/og-gift.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-gift">
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Çiçeği aç">
+    <div class="envelope" aria-hidden="true">💌</div>
+    <p class="intro-title">Sana bir çiçek var</p>
+    <p class="intro-from" id="intro-from"></p>
+    <span class="btn primary">Açmak için dokun ✨</span>
+  </div>
+  <button type="button" id="music-toggle" class="music-btn hidden" aria-label="Müziği aç veya kapat">🔊 Müziği kapat</button>
+  <main class="gift">
+    <section class="message">
+      <p class="dear" id="dear"></p>
+      <p class="msg" id="msg"></p>
+      <p class="sign" id="sign"></p>
+    </section>
+    <div class="stage" id="stage"></div>
+    <div class="gift-actions" id="actions">
+      <div class="share-box" id="share-box">
+        <p class="share-title">Çiçeğini paylaş 💐</p>
+        <div class="share-buttons">
+          <button type="button" class="share-btn story" id="share-image">📸 Hikayede paylaş</button>
+          <a class="share-btn wa" id="share-wa" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn x" id="share-x" target="_blank" rel="noopener">X</a>
+          <a class="share-btn fb" id="share-fb" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn tg" id="share-tg" target="_blank" rel="noopener">Telegram</a>
+          <button type="button" class="share-btn copy" id="share-copy">🔗 Linki kopyala</button>
+        </div>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn ghost" id="replay">↺ Tekrar izle</button>
+        <a class="btn primary" href="index.html">Sen de çiçek gönder 💐</a>
+      </div>
+    </div>
+  </main>
+  <div id="petals" class="petals" aria-hidden="true"></div>
+
+  <script src="js/bouquet.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/gift.js"></script>
+</body>
+</html>
